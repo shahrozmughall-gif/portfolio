@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Task Manager</title>
+  <style>
+    :root { --primary:#1f5fd6; --bg:#f3f6fb; --text:#1b2433; --border:#dbe2ee; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family:"Segoe UI",system-ui,Arial,sans-serif; background:var(--bg); color:var(--text); }
+    main { width:min(640px,92%); margin:40px auto; background:#fff; padding:24px; border-radius:12px; box-shadow:0 4px 16px rgba(20,40,90,.08); }
+    h1 { margin-top:0; }
+    form { display:flex; gap:8px; flex-wrap:wrap; }
+    input[type=text] { flex:1 1 200px; padding:10px; border:1px solid var(--border); border-radius:8px; font:inherit; }
+    select, button { padding:10px 14px; border-radius:8px; border:1px solid var(--border); font:inherit; background:#fff; cursor:pointer; }
+    button.primary { background:var(--primary); color:#fff; border-color:var(--primary); font-weight:600; }
+    :focus-visible { outline:3px solid #f5a623; outline-offset:2px; }
+    .filters { display:flex; gap:6px; margin:16px 0; flex-wrap:wrap; }
+    .filters button[aria-pressed=true] { background:#e4ecfb; border-color:var(--primary); font-weight:600; }
+    ul { list-style:none; padding:0; margin:0; }
+    li { display:flex; align-items:center; gap:10px; padding:10px 4px; border-bottom:1px solid var(--border); }
+    li span.title { flex:1; }
+    li.done span.title { text-decoration:line-through; color:#778; }
+    .badge { font-size:.75rem; padding:2px 8px; border-radius:10px; background:#e4ecfb; color:#1648a3; }
+    .badge.High { background:#fde2e2; color:#a02020; }
+    .badge.Low { background:#e3f4e6; color:#226a31; }
+    .stats { color:#55627a; font-size:.9rem; margin-top:12px; }
+    .empty { text-align:center; color:#778; padding:20px; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Task Manager</h1>
+  <form id="form">
+    <label for="title" class="sr" style="position:absolute;left:-999px">Task title</label>
+    <input type="text" id="title" placeholder="Add a new task..." required maxlength="100" />
+    <label for="priority" style="position:absolute;left:-999px">Priority</label>
+    <select id="priority"><option>Low</option><option selected>Medium</option><option>High</option></select>
+    <button class="primary" type="submit">Add</button>
+  </form>
+  <div class="filters" role="group" aria-label="Filter tasks">
+    <button data-filter="all" aria-pressed="true">All</button>
+    <button data-filter="active" aria-pressed="false">Active</button>
+    <button data-filter="done" aria-pressed="false">Completed</button>
+  </div>
+  <ul id="list" aria-live="polite"></ul>
+  <p class="stats" id="stats"></p>
+  <button id="clear">Clear completed</button>
+</main>
+<script>
+  // Tasks are kept in the browser (localStorage), so no server or database is needed.
+  let tasks = [];
+  try { tasks = JSON.parse(localStorage.getItem("tasks") || "[]"); } catch (e) { tasks = []; }
+  let filter = "all";
+  const list = document.getElementById("list");
+
+  function save() { try { localStorage.setItem("tasks", JSON.stringify(tasks)); } catch (e) {} }
+
+  function render() {
+    list.innerHTML = "";
+    const shown = tasks.filter(t => filter === "all" || (filter === "done" ? t.done : !t.done));
+    if (!shown.length) {
+      const p = document.createElement("li");
+      p.className = "empty";
+      p.textContent = "No tasks here yet.";
+      list.appendChild(p);
+    }
+    shown.forEach(t => {
+      const li = document.createElement("li");
+      if (t.done) li.className = "done";
+      const cb = document.createElement("input");
+      cb.type = "checkbox"; cb.checked = t.done;
+      cb.setAttribute("aria-label", "Mark '" + t.title + "' as done");
+      cb.onchange = () => { t.done = cb.checked; save(); render(); };
+      const title = document.createElement("span");
+      title.className = "title"; title.textContent = t.title;  // textContent avoids HTML injection
+      const badge = document.createElement("span");
+      badge.className = "badge " + t.priority; badge.textContent = t.priority;
+      const del = document.createElement("button");
+      del.textContent = "Delete"; del.setAttribute("aria-label", "Delete " + t.title);
+      del.onclick = () => { tasks = tasks.filter(x => x.id !== t.id); save(); render(); };
+      li.append(cb, title, badge, del);
+      list.appendChild(li);
+    });
+    const doneCount = tasks.filter(t => t.done).length;
+    document.getElementById("stats").textContent = tasks.length + " total, " + doneCount + " completed, " + (tasks.length - doneCount) + " remaining";
+  }
+
+  document.getElementById("form").addEventListener("submit", e => {
+    e.preventDefault();
+    const input = document.getElementById("title");
+    const title = input.value.trim();
+    if (!title) return;
+    tasks.push({ id: Date.now() + Math.random(), title, priority: document.getElementById("priority").value, done: false });
+    input.value = ""; save(); render();
+  });
+  document.querySelectorAll(".filters button").forEach(b => b.addEventListener("click", () => {
+    filter = b.dataset.filter;
+    document.querySelectorAll(".filters button").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+    render();
+  }));
+  document.getElementById("clear").onclick = () => { tasks = tasks.filter(t => !t.done); save(); render(); };
+  render();
+</script>
+</body>
+</html>

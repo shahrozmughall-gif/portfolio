@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Muhammad Shahroz | Software Engineering Student | Parallel & Distributed Computing</title>
+  <meta name="description" content="Portfolio of Muhammad Shahroz, Software Engineering student at University of Sindh, Jamshoro, interested in parallel and distributed computing." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- 14. NAVIGATION -->
+  <header class="site-header">
+    <nav class="nav" aria-label="Main navigation">
+      <a href="#home" class="brand">MS<span>.</span></a>
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks" aria-label="Toggle menu">&#9776;</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#objective">Objective</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#case-study">Case Study</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#certifications">Certifications</a></li>
+        <li><a href="#achievements">Achievements</a></li>
+        <li><a href="#resume">CV</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+
+    <!-- 01. HOME / HERO -->
+    <section id="home" class="hero">
+      <div class="container hero-grid">
+        <div>
+          <p class="eyebrow">Hello, I am</p>
+          <h1>Muhammad Shahroz</h1>
+          <p class="headline">Software Engineering Student | Parallel &amp; Distributed Computing Enthusiast</p>
+          <p class="lead">
+            I am a Software Engineering student at the University of Sindh, Jamshoro. I enjoy building
+            software that runs faster and scales better by using multiple threads, processes, and machines.
+          </p>
+          <div class="btn-row">
+            <a class="btn primary" href="#projects">View Projects</a>
+            <a class="btn" href="assets/cv.pdf" download>Download CV</a>
+            <a class="btn ghost" href="#contact">Contact Me</a>
+          </div>
+        </div>
+        <div class="avatar-wrap">
+          <!-- Apni photo assets/profile.jpg me rakhein aur neeche wali line ko <img> se replace karein -->
+          <img src="assets/profile.svg" alt="Profile photo of Muhammad Shahroz" class="avatar" width="260" height="260" />
+        </div>
+      </div>
+    </section>
+
+    <!-- 02. ABOUT -->
+    <section id="about" class="section">
+      <div class="container">
+        <h2>About Me</h2>
+        <div class="two-col">
+          <p>
+            I am Muhammad Shahroz, a Semester 6 (3rd-year) student of Software Engineering at the University of Sindh, Jamshoro.
+            I have a working knowledge of HTML, CSS, JavaScript and C/C++, and I have studied the concepts of parallel and
+            distributed computing in my coursework. I am now focusing on turning that theory into practical projects and
+            building my skills in web and software development.
+          </p>
+          <ul class="chips" aria-label="Interests and strengths">
+            <li>Parallel Programming</li>
+            <li>Distributed Systems</li>
+            <li>Problem Solving</li>
+            <li>Teamwork</li>
+            <li>Continuous Learning</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03. CAREER OBJECTIVE -->
+    <section id="objective" class="section alt">
+      <div class="container">
+        <h2>Career Objective</h2>
+        <blockquote class="callout">
+          To build a career in web and software development, applying the ideas of parallel and distributed
+          computing to create fast, scalable applications while continuing to learn from real-world projects.
+        </blockquote>
+      </div>
+    </section>
+
+    <!-- 04. EDUCATION -->
+    <section id="education" class="section">
+      <div class="container">
+        <h2>Education</h2>
+        <div class="timeline">
+          <article class="tl-item">
+            <h3>BS Software Engineering</h3>
+            <p class="meta">University of Sindh, Jamshoro &middot; Currently in Semester 6 (3rd year)</p>
+            <ul>
+              <li>Current CGPA: 2.8</li>
+              <li>Relevant courses: Parallel and Distributed Computing, Data Structures, Operating Systems, Database Systems, Computer Networks</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05. TECHNICAL SKILLS -->
+    <section id="skills" class="section alt">
+      <div class="container">
+        <h2>Technical Skills</h2>
+        <div class="grid cards">
+          <article class="card"><h3>Languages</h3><p>C, C++, JavaScript</p></article>
+          <article class="card"><h3>Web Development</h3><p>HTML, CSS, JavaScript</p></article>
+          <article class="card"><h3>Parallel &amp; Distributed Computing</h3><p>Conceptual knowledge of threads, parallelism and distributed systems; learning hands-on practice</p></article>
+          <article class="card"><h3>Developer Tools</h3><p>Git, GitHub</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06. PROJECTS -->
+    <section id="projects" class="section">
+      <div class="container">
+        <h2>Projects</h2>
+        <div class="grid cards">
+
+          
+          <article class="card project">
+            <img src="assets/project1.svg" alt="Illustration of a matrix split into blocks for parallel processing" loading="lazy" width="400" height="220" />
+            <h3>Parallel Matrix Multiplication</h3>
+            <p class="meta">Parallel and Distributed Computing</p>
+            <p><strong>Problem:</strong> Multiplying large matrices sequentially is slow, but the work can be divided.</p>
+            <p><strong>Solution:</strong> Divided the rows of the result matrix between C++ threads, then compared time and verified the result against the sequential version.</p>
+            <p class="tags"><span>C++</span><span>std::thread</span><span>Speedup analysis</span></p>
+            <p><a href="https://github.com/shahrozmughall-gif/portfolio/tree/main/projects/parallel-matrix-multiplication" target="_blank" rel="noopener">Source code on GitHub</a></p>
+          </article>
+          <article class="card project">
+            <img src="assets/project2.svg" alt="Illustration of a master node connected to three worker nodes" loading="lazy" width="400" height="220" />
+            <h3>Distributed Word Count</h3>
+            <p class="meta">Distributed Computing</p>
+            <p><strong>Problem:</strong> Counting words in a large text on one process does not scale across machines.</p>
+            <p><strong>Solution:</strong> Built a master-worker system with TCP sockets: the master splits the text, workers count in parallel, and the master merges the results.</p>
+            <p class="tags"><span>Python</span><span>Sockets</span><span>Master-Worker</span></p>
+            <p><a href="https://github.com/shahrozmughall-gif/portfolio/tree/main/projects/distributed-word-count" target="_blank" rel="noopener">Source code on GitHub</a></p>
+          </article>
+          <article class="card project">
+            <img src="assets/project3.svg" alt="Illustration of a CPU scheduling Gantt chart" loading="lazy" width="400" height="220" />
+            <h3>CPU Scheduling Simulator</h3>
+            <p class="meta">Operating Systems</p>
+            <p><strong>Problem:</strong> Hard to see how scheduling algorithms differ just from theory.</p>
+            <p><strong>Solution:</strong> Simulated FCFS, SJF and Round Robin, printing Gantt charts with average waiting and turnaround times.</p>
+            <p class="tags"><span>C++</span><span>FCFS</span><span>SJF</span><span>Round Robin</span></p>
+            <p><a href="https://github.com/shahrozmughall-gif/portfolio/tree/main/projects/cpu-scheduler-simulator" target="_blank" rel="noopener">Source code on GitHub</a></p>
+          </article>
+          <article class="card project">
+            <img src="assets/project4.svg" alt="Illustration of a task list application" loading="lazy" width="400" height="220" />
+            <h3>Task Manager Web App</h3>
+            <p class="meta">Application Development</p>
+            <p><strong>Problem:</strong> A simple, accessible way to track daily tasks with priorities.</p>
+            <p><strong>Solution:</strong> Built a responsive to-do app with priorities, filters and local storage, with no server needed.</p>
+            <p class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></p>
+            <p><a href="https://github.com/shahrozmughall-gif/portfolio/tree/main/projects/task-manager" target="_blank" rel="noopener">Source code on GitHub</a> &middot; <a href="projects/task-manager/index.html">Open live demo</a></p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 07. CASE STUDY -->
+    <section id="case-study" class="section alt">
+      <div class="container">
+        <h2>Featured Project Case Study</h2>
+        <h3>Parallel Matrix Multiplication</h3>
+        <div class="grid two">
+          <div><h4>My Role</h4><p>Individual project for the Parallel and Distributed Computing course. Covers design, implementation, testing and measuring performance.</p></div>
+          <div><h4>Process</h4><p>First wrote a simple sequential version, then a multi-threaded version, then added a check that both give identical results and a timing report with speedup and efficiency.</p></div>
+          <div><h4>Implementation Choices</h4><p>Used C++ <code>std::thread</code> and divided the result matrix by rows. Each thread writes to different cells, so no locks are needed. The loops are ordered (i, k, j) for cache-friendly memory access.</p></div>
+          <div><h4>Challenges</h4><p>Dividing rows evenly when N is not a multiple of the thread count, avoiding race conditions, and getting stable timings, since results change slightly between runs.</p></div>
+          <div><h4>Outcome</h4><p>In a test on a 2-core machine with 800 x 800 matrices, 2 threads gave roughly 1.9x speedup. Using 4 threads did not help further because only 2 cores were available, which showed me that speedup is limited by hardware.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 08. EXPERIENCE -->
+    <section id="experience" class="section">
+      <div class="container">
+        <h2>Experience / Academic Experience</h2>
+        <article class="tl-item">
+          <h3>Academic Experience</h3>
+          <p class="meta">University of Sindh, Jamshoro</p>
+          <ul>
+            <li>Coursework in Parallel and Distributed Computing, Operating Systems and Application Development</li>
+            <li>Built four course-based projects, listed in the Projects section</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- 09. CERTIFICATIONS -->
+    <section id="certifications" class="section alt">
+      <div class="container">
+        <h2>Certifications &amp; Courses</h2>
+        <ul class="list">
+          <li>No certifications yet.</li>
+          <li>Currently learning: applying parallel and distributed computing concepts in practical projects.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 10. ACHIEVEMENTS -->
+    <section id="achievements" class="section">
+      <div class="container">
+        <h2>Achievements &amp; Awards</h2>
+        <ul class="list">
+          <li>Working towards my first completed projects, hackathon participation and open-source contribution.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 11. RESUME -->
+    <section id="resume" class="section alt">
+      <div class="container center">
+        <h2>Resume / CV</h2>
+        <p>View or download my latest CV in PDF format.</p>
+        <div class="btn-row center-row">
+          <a class="btn primary" href="assets/cv.pdf" target="_blank" rel="noopener">View CV</a>
+          <a class="btn" href="assets/cv.pdf" download>Download CV (PDF)</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 12. GITHUB & PROFILES -->
+    <section id="profiles" class="section">
+      <div class="container center">
+        <h2>GitHub &amp; Professional Profiles</h2>
+        <p>Find my code and repositories on GitHub.</p>
+        <div class="btn-row center-row">
+          <a class="btn" href="https://github.com/shahrozmughall-gif" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Recommended: Specializations & Services -->
+    <section id="specializations" class="section alt">
+      <div class="container">
+        <h2>Specializations &amp; Interests</h2>
+        <div class="grid cards">
+          <article class="card"><h3>Parallel Programming</h3><p>Multi-threading, data and task parallelism, performance measurement (speedup, efficiency).</p></article>
+          <article class="card"><h3>Distributed Systems</h3><p>Message passing, client-server models, scalability and fault tolerance concepts.</p></article>
+          <article class="card"><h3>Web Development</h3><p>Responsive front-end development with HTML, CSS and JavaScript.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Recommended: Tools & Working Process -->
+    <section id="process" class="section">
+      <div class="container">
+        <h2>Tools &amp; Working Process</h2>
+        <ul class="list">
+          <li>Version control with Git and GitHub, small meaningful commits</li>
+          <li>Measure first: compare sequential vs parallel runtimes before claiming a speedup</li>
+          <li>Write a README for every project so others can run it</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Recommended: Availability -->
+    <section id="availability" class="section alt">
+      <div class="container center">
+        <h2>Availability</h2>
+        <p>I am open to internships, collaboration on academic or open-source projects, and learning opportunities in parallel and distributed computing.</p>
+      </div>
+    </section>
+
+    <!-- 13. CONTACT -->
+    <section id="contact" class="section">
+      <div class="container">
+        <h2>Contact</h2>
+        <p>I would be glad to connect. Send me a message and I will reply as soon as I can.</p>
+        <p><strong>Email:</strong> <a href="mailto:muhammadshahrozmughal21@gmail.com">muhammadshahrozmughal21@gmail.com</a></p>
+        <form class="contact-form" id="contactForm">
+          <label for="name">Name</label>
+          <input id="name" name="name" type="text" required autocomplete="name" />
+          <label for="email">Your email</label>
+          <input id="email" name="email" type="email" required autocomplete="email" />
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="5" required></textarea>
+          <button class="btn primary" type="submit">Send via Email App</button>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 14. FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <p>&copy; <span id="year">2026</span> Muhammad Shahroz. All rights reserved.</p>
+      <ul class="footer-links">
+        <li><a href="https://github.com/shahrozmughall-gif" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="mailto:muhammadshahrozmughal21@gmail.com">Email</a></li>
+        <li><a href="#home">Back to top</a></li>
+      </ul>
+      <p class="small">Department of Software Engineering, University of Sindh, Jamshoro.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
